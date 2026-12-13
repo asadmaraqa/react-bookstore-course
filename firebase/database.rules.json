@@ -1,0 +1,30 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "books": {
+      ".read": "auth != null"
+    },
+    "practice": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "initialized": {
+          ".validate": "newData.val() === true"
+        },
+        "books": {
+          "$id": {
+            ".validate": "newData.hasChildren(['title', 'author', 'year', 'isbn', 'price'])",
+            "title": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 240" },
+            "author": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 240" },
+            "year": { ".validate": "newData.isString() && newData.val().length <= 16" },
+            "isbn": { ".validate": "newData.isString() && newData.val().length <= 32" },
+            "price": { ".validate": "newData.isString() && newData.val().length <= 16" },
+            "$other": { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
